@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/* One warm-paper theme for the whole office app. Tokens only, no surprises. */
+@theme {
+  --color-paper: #f4f1e9;
+  --color-card: #fffdf8;
+  --color-ink: #17241d;
+  --color-muted: #63736a;
+  --color-line: #e0dccc;
+  --color-leaf: #0f6b4f;
+  --color-leaf-soft: #e3f1ea;
+  --color-gold: #b3801f;
+  --color-clay: #a4351f;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Noto Nastaliq Urdu", sans-serif;
+  --font-serif: ui-serif, Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  * {
+    /* Phones: kill the grey flash on tap and stop double-tap zoom delays */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    /* iOS Safari shrinks 12px inputs then zooms in on focus. 16px stops that. */
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    line-height: 1.4;
+    width: 100%;
+  }
+
+  /* Long CNICs / email addresses must wrap instead of pushing the layout sideways */
+  p,
+  td,
+  th,
+  label,
+  span,
+  button {
+    overflow-wrap: anywhere;
+  }
+}
+
+@utility field {
+  width: 100%;
+  border-radius: 0.6rem;
+  border: 1px solid var(--color-line);
+  background: #fff;
+  padding: 0.75rem 0.85rem;
+  font-size: 1rem;
+  line-height: 1.35;
+  color: var(--color-ink);
+  min-height: 2.9rem;
+
+  &:focus {
+    outline: 2px solid color-mix(in oklab, var(--color-leaf) 55%, white);
+    outline-offset: 1px;
+    border-color: var(--color-leaf);
+  }
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  min-height: 2.25rem;
+}
+
+/* Horizontal filter rail on phones, no ugly scrollbar */
+@utility rail {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility sheet-in {
+  animation: rise 0.18s ease-out;
+}
